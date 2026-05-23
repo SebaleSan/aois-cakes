@@ -1,0 +1,168 @@
+:root {
+    --color-fondo: #e8e7da;
+    --color-texto: #5A3D2C;
+    --color-principal: #73261f;
+    --color-secundario: #ec8e00;
+    --color-boton: #c3725b;
+    --color-blanco: #ffffffea;
+    --color-lila: #cbabc1;
+
+    --fuente-principal: sans-serif;
+}
+
+
+
+
+body {
+
+  margin: 0;
+  font-family: var(--fuente-principal);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  padding-top: 70px; 
+}
+
+
+/*BARRA SUPERIOR FIJA*/
+.top-bar-content{
+
+    position: fixed;
+    top: 0;
+    left: 0px;
+    width: 100%;             
+    background-color: var(--color-principal); 
+    display: flex;
+    align-items: center;
+    padding: 5px 20px;
+    z-index: 1000;
+    height: 100px;    
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);  
+}
+.logo {
+    height: 100px;           
+    margin-right: 10px;     
+}
+
+.top-bar-content li a{
+    color: var(--color-blanco);
+    
+}
+
+
+.nav-top a {
+  color: var(--color-blanco);
+  text-decoration: none;
+  margin: 0 14px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+
+
+
+/*HEADER CONTENIDO*/
+
+.header{
+    min-height: 60vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.411), rgba(70, 50, 40, 0.815)),
+     url(../img/tortas/tortabackground.jpeg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    text-align: center;
+
+
+}
+
+.header-content{
+    padding: 100px;
+}
+
+.header h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  color: #e8e7da;
+
+}
+
+.header h2 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  color: #e8e7da;
+
+}
+
+.header p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #e8e7da;
+}
+
+.main-btn{
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.main-btn{
+    background-color: var(--color-boton);
+    color: var(--color-fondo);
+}
+
+
+
+
+.main-btn:hover {
+  transform: translateY(-4px);
+}
+
+.main-btn:hover {
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+}
+
+
+
+
+/*
+================================
+SECCION ABOUT
+================================
+*/
+
+#about h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#about p {
+  max-width: 600px;     
+  margin: 0 auto 20px;   
+  text-align: center;   
+  line-height: 1.6;
+}
+
+.section-content{
+  max-width: 800px;
+  text-align: center;
+  margin: 0 auto;
+
+}
+
+
+/*
+================================
+FOOTER
+================================
+*/
+
+.footer {
+  background-color: var(--color-principal);
+  color: var(--color-blanco);
+  padding: 20px 40px;
+}
