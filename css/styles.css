@@ -6,6 +6,15 @@
     --color-boton: #c3725b;
     --color-blanco: #ffffffea;
     --color-lila: #cbabc1;
+    --radio-normal: 20px;
+   
+    --espaciado-pequeno: 10px;
+    --espaciado-medio: 20px;
+    --espaciado-grande: 40px;
+
+
+    --sombra-suave: 0 4px 14px rgba(0, 0, 0, 0.12);
+    --sombra-fuerte: 0 8px 24px rgba(0, 0, 0, 0.22);
 
     --fuente-principal: sans-serif;
 }
@@ -64,7 +73,7 @@ body {
 /*HEADER CONTENIDO*/
 
 .header{
-    min-height: 60vh;
+    min-height: 45vh;
     background-image: linear-gradient(rgba(0, 0, 0, 0.411), rgba(70, 50, 40, 0.815)),
      url(../img/tortas/tortabackground.jpeg);
     background-size: cover;
@@ -135,17 +144,9 @@ SECCION ABOUT
 ================================
 */
 
-#about h2 {
-  text-align: center;
-  margin-bottom: 20px;
-}
 
-#about p {
-  max-width: 600px;     
-  margin: 0 auto 20px;   
-  text-align: center;   
-  line-height: 1.6;
-}
+
+
 
 .section-content{
   max-width: 800px;
@@ -153,6 +154,19 @@ SECCION ABOUT
   margin: 0 auto;
 
 }
+
+#about h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#about p {
+  max-width: 600px;      /* limita el ancho para que se vea más elegante */
+  margin: 0 auto 20px;   /* centra el bloque y deja espacio abajo */
+  text-align: center;    /* centra el texto */
+  line-height: 1.6;
+}
+
 
 
 /*
@@ -166,3 +180,69 @@ FOOTER
   color: var(--color-blanco);
   padding: 20px 40px;
 }
+
+
+
+
+
+/*
+================================
+CARD CONTAINER
+================================
+*/
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--espaciado-medio);
+}
+
+
+/*
+================================
+CARDS
+================================
+*/
+.card {
+  background-color: var(--color-blanco);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: aparecerSuave 0.8s ease;
+  text-align: left;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: var(--espaciado-medio);
+}
+
+.categoria {
+  display: inline-block;
+  background-color: var(--color-lila);
+  color: var(--color-texto);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: var(--espaciado-pequeno);
+  
+}
+
+
+.card h3 {
+  color: var(--color-texto);
+  margin-bottom: var(--espaciado-pequeno);
+}
+
+
