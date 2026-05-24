@@ -35,10 +35,8 @@
 
     <main>
 
-        <section class="seccion menu" id="menu">
-     
-
-            <div class="div-content">
+        <section  id="menu">
+            <div class="section-content" >
                 <h1>Catálogo</h1>
                 <p>Descubre nuestras especialidades</p>
 
@@ -50,7 +48,7 @@
                         <div class="card-content">
                         <span class="categoria">Pasteleria a pedido</span>
 
-                        <h3>Torta</h3>
+                        <h3>Tortas</h3>
 
                         <p>
                             Torta personalizadas a pedido.
@@ -108,36 +106,59 @@
 
                 </div>
             </div>
-    </section>   
-
-
-
-
-    <section class="section-content">
-
     </section>
-
-        
        
         <section id="about">
             <div class="section-content">
                 <h2>Sobre Nosotros</h2>
-                 <p>En Aoi's Cakes, nos apasiona crear pasteles que no solo sean deliciosos, sino también obras de arte. Con años de experiencia en la pastelería, nuestro equipo de expertos pasteleros se dedica a transformar tus ideas en realidad. Ya sea un pastel de boda elegante, un pastel de cumpleaños divertido o un pastel temático personalizado, estamos aquí para hacer que cada ocasión sea especial con nuestros diseños únicos y sabores excepcionales.</p>
+                 <p>En Aoi's Cakes, nos apasiona crear pasteles que no solo sean deliciosos,
+                     sino también obras de arte. Con años de experiencia en la pastelería, nuestro equipo de expertos pasteleros se dedica a transformar tus ideas en realidad. Ya sea un pastel de boda elegante,
+                      un pastel de cumpleaños divertido o un pastel temático personalizado, estamos aquí para hacer que cada ocasión sea especial con nuestros diseños únicos y sabores excepcionales.
+                 </p>
             </div>
+        </section>
+
+        <section id="contact">
+            <h3>Para cotizaciones de tortas personalizadas 
+            y o cualquier duda relacionada, no dudes en cont
+            actarnos por nuestras redes socicales.</h3>
+            <p>Horarios de atencion: Lunes a viernes 10:00am - 17:30pm</p>
+            
         </section>
     </main>
 
 
     
     <footer class="footer">
+        <img src="img/logoAois.png" alt="logo aois cakes">
         <div>
-            <a href="https://www.facebook.com/AoisCakes">Facebook</a> |
-            <a href="https://www.instagram.com/AoisCakes">Instagram</a> |
+            <a href="https://www.facebook.com/AoisCakes">Facebook</a> 
+            <a href="https://www.instagram.com/AoisCakes">Instagram</a> 
             <a href="https://www.twitter.com/AoisCakes" >WhatsApp</a>
 
         </div>
        <p>&copy; 2026 Aoi's Cakes. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        
+        const topBar = document.querySelector('.top-bar-content');
+        const menuSection = document.querySelector('#menu');
+
+        window.addEventListener('scroll', () => {
+          
+            const menuPosition = menuSection.offsetTop;
+          
+            const scrollPosition = window.scrollY;
+
+           
+            if (scrollPosition > 200) {
+                topBar.classList.add('scrolled');
+            } else {
+                topBar.classList.remove('scrolled');
+            }
+        });
+    </script>
 
 </body>
 </html>

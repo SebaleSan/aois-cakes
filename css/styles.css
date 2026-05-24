@@ -31,6 +31,16 @@ body {
   padding-top: 70px; 
 }
 
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;  /* Separación entre secciones */
+}
+
+section {
+    display: grid;
+}
+
 
 /*BARRA SUPERIOR FIJA*/
 .top-bar-content{
@@ -45,7 +55,21 @@ body {
     padding: 5px 20px;
     z-index: 1000;
     height: 100px;    
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);  
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+/* Estado scrolled - Barra reducida */
+.top-bar-content.scrolled {
+    height: 60px;
+    padding: 5px 20px;
+    opacity: 0.95;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Ajustar logo en estado scrolled */
+.top-bar-content.scrolled .logo {
+    height: 50px;
 }
 
 .logo {
@@ -62,6 +86,13 @@ body {
   font-weight: bold;
   transition: color 0.3s ease;
 }
+
+.nav-top a:hover{
+  color: var(--color-secundario)
+}
+
+
+
 
 
 
@@ -85,18 +116,11 @@ body {
     padding: 100px;
 }
 
-.header h1 {
-  font-size: 3.5rem;
-  margin-bottom: 20px;
-  color: #e8e7da;
-
-}
-
+.header h1,
 .header h2 {
   font-size: 3.5rem;
   margin-bottom: 20px;
   color: #e8e7da;
-
 }
 
 .header p {
@@ -105,28 +129,19 @@ body {
   color: #e8e7da;
 }
 
-.main-btn{
+.main-btn {
   display: inline-block;
   padding: 10px 24px;
   border-radius: 999px;
   text-decoration: none;
   font-weight: bold;
+  background-color: var(--color-boton);
+  color: var(--color-fondo);
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.main-btn{
-    background-color: var(--color-boton);
-    color: var(--color-fondo);
-}
-
-
-
-
 .main-btn:hover {
   transform: translateY(-4px);
-}
-
-.main-btn:hover {
   background-color: var(--color-blanco);
   color: var(--color-texto);
 }
@@ -144,12 +159,6 @@ SECCION ABOUT
 
 
 
-.section-content{
-  max-width: 700px;
-  text-align: center;
-  margin: 0 auto;
-
-}
 
 #about h2 {
   text-align: center;
@@ -175,11 +184,33 @@ FOOTER
   background-color: var(--color-principal);
   color: var(--color-blanco);
   padding: 20px 40px;
+  max-height: auto;
+  
+  align-items: center;
+  text-align: center;
+}
+
+.footer a{
+  color: var(--color-texto);
+  text-decoration: none;
+}
+.footer p{
+  color:var(--color-texto)
+}
+
+.footer img{
+  width: 10%;
 }
 
 
 
 
+
+
+
+#menu {
+    display: flex;
+}
 
 /*
 ================================
@@ -189,11 +220,12 @@ CARD CONTAINER
 .card-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--espaciado-medio);
-  max-width: 600;
-  margin: 20px;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
   
 }
+
 
 
 /*
@@ -250,15 +282,15 @@ CARDS
 }
 
 
-.div-content{
-
+.section-content {
+  display: grid;
   text-align: center;
   margin: 0 auto;
-  
-
+  padding: var(--espaciado-grande);
+  max-width: 1200px;
 }
 
-.div-content a{
+.section-content a {
     text-decoration: none;
     color: inherit;
 }
@@ -298,38 +330,39 @@ CARDS
 /* ========================================================= */
 
 @media (max-width: 900px) {
-  .encabezado h1 {
+  .header h1 {
     font-size: 3rem;
   }
 }
 
 @media (max-width: 600px) {
-  .encabezado {
+  .header {
     min-height: 50vh;
   }
 
-  .encabezado h1 {
+  .header h1,
+  .header h2 {
     font-size: 2.3rem;
   }
 
-  .encabezado p {
+  .header p {
     font-size: 1rem;
   }
 
-  .navegacion a {
+  .nav-top a {
     display: block;
     margin: 8px 0;
   }
 
-  .seccion {
+  .section-content {
     padding: 30px 0;
   }
 
-  .seccion h2 {
+  .section-content h2 {
     font-size: 1.8rem;
   }
 
-  .tarjeta img {
+  .card img {
     height: 160px;
   }
 }
