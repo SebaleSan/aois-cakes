@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
     --color-fondo: #e8e7da;
     --color-texto: #5A3D2C;
@@ -39,6 +43,7 @@ main {
 
 section {
     display: grid;
+    margin: auto;
 }
 
 
@@ -59,15 +64,24 @@ section {
     transition: all 0.3s ease;
 }
 
-/* Estado scrolled - Barra reducida */
+/* Estado scrolled - Barra pequena */
 .top-bar-content.scrolled {
-    height: 60px;
+    height: 50px;
     padding: 5px 20px;
-    opacity: 0.95;
+    opacity: 0.4;
     box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 1200px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 20px 10px; 
 }
 
-/* Ajustar logo en estado scrolled */
+.top-bar-content.scrolled:hover {
+    opacity: 1;
+}
+
+
 .top-bar-content.scrolled .logo {
     height: 50px;
 }
@@ -183,19 +197,29 @@ FOOTER
 .footer {
   background-color: var(--color-principal);
   color: var(--color-blanco);
-  padding: 20px 40px;
-  max-height: auto;
-  
+  padding: 10px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
+  gap: 30px;
   text-align: center;
+}
+
+.footer > div {
+  display: flex;
+  align-items: center;
+  gap: 15;
 }
 
 .footer a{
   color: var(--color-texto);
   text-decoration: none;
+  margin: 0 10px;
 }
+
 .footer p{
-  color:var(--color-texto)
+  color: var(--color-texto);
 }
 
 .footer img{
@@ -223,7 +247,7 @@ CARD CONTAINER
   gap: 20px;
   max-width: 1400px;
   margin: 0 auto;
-  
+  padding: 0 20px;
 }
 
 
@@ -287,7 +311,7 @@ CARDS
   text-align: center;
   margin: 0 auto;
   padding: var(--espaciado-grande);
-  max-width: 1200px;
+  max-width: 1240px;
 }
 
 .section-content a {
@@ -333,6 +357,16 @@ CARDS
   .header h1 {
     font-size: 3rem;
   }
+
+  .card-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 0 15px;
+  }
+
+  .section-content {
+    padding: 30px 15px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -355,15 +389,24 @@ CARDS
   }
 
   .section-content {
-    padding: 30px 0;
+    padding: 20px 15px;
   }
 
   .section-content h2 {
     font-size: 1.8rem;
   }
 
+  .card {
+    min-width: 0;
+  }
+
   .card img {
     height: 160px;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+    padding: 0 10px;
   }
 }
 
