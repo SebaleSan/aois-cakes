@@ -171,7 +171,13 @@ SECCION ABOUT
 
 
 
+#about{
+  display: grid;
+  max-width: 1200px;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
 
+}
 
 
 #about h2 {
@@ -185,6 +191,42 @@ SECCION ABOUT
   text-align: center;    
   line-height: 1.6;
 }
+
+#about img {
+  width: 100%;  
+  object-fit: cover; 
+}
+
+
+
+
+
+/*
+================================
+SECCION CONTACT
+================================
+*/
+
+#contact {
+  display: grid;
+  max-width: 1200px;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+
+}
+
+
+#contact h4{
+  margin: 0px;
+  text-align: left;
+}
+
+#contact p{
+  text-align: center;
+}
+
+
+
 
 
 
@@ -204,6 +246,7 @@ FOOTER
   align-items: center;
   gap: 30px;
   text-align: center;
+  margin-top: 100px;
 }
 
 .footer > div {
@@ -245,9 +288,9 @@ CARD CONTAINER
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 0px;
 }
 
 
@@ -297,9 +340,6 @@ CARDS
 }
 
 
-
-
-
 .card h3 {
   color: var(--color-texto);
   margin-bottom: var(--espaciado-pequeno);
@@ -310,8 +350,7 @@ CARDS
   display: grid;
   text-align: center;
   margin: 0 auto;
-  padding: var(--espaciado-grande);
-  max-width: 1240px;
+  max-width: 1200px;
 }
 
 .section-content a {
