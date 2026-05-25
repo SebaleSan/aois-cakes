@@ -36,6 +36,7 @@ body {
 }
 
 main {
+    margin-top: 50px;
     display: flex;
     flex-direction: column;
     gap: 60px;  /* Separación entre secciones */
@@ -346,20 +347,27 @@ CARDS
 }
 
 
-.section-content {
+.container {
   display: grid;
   text-align: center;
   margin: 0 auto;
   max-width: 1200px;
 }
 
-.section-content a {
+.container a {
     text-decoration: none;
     color: inherit;
 }
 
 
+/* ========================================================= */
+/* PAGINA PRODUCTOS
+/* ========================================================= */
 
+
+.product-intro{
+  font-size: 14px;
+}
 
 
 /* ========================================================= */
