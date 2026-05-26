@@ -10,6 +10,7 @@ html {
     --color-boton: #c3725b;
     --color-blanco: #ffffffea;
     --color-lila: #cbabc1;
+    --color-resaltado: #2c8121;
     --radio-normal: 20px;
    
     --espaciado-pequeno: 10px;
@@ -310,7 +311,6 @@ CARDS
   animation: aparecerSuave 0.8s ease;
   text-align: left;
   
-  
 }
 
 .card:hover {
@@ -352,11 +352,12 @@ CARDS
   text-align: center;
   margin: 0 auto;
   max-width: 1200px;
+  gap: 40px;
 }
 
 .container a {
     text-decoration: none;
-    color: inherit;
+    color: var(--color-texto);
 }
 
 
@@ -365,8 +366,53 @@ CARDS
 /* ========================================================= */
 
 
+
 .product-intro{
+  margin-top: 0px;
   font-size: 14px;
+}
+
+.product-info{
+  text-align: left;
+  flex: 1;
+
+}
+
+
+.box-img {
+  width: 300px;    
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 auto;
+
+}
+
+.box-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; 
+}
+
+.product-container{
+  display: flex;
+  gap: 50px;
+  
+}
+
+.product-btn{
+  width: 100%;
+  text-align: center;
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 99px;
+  font-weight: bold;
+  background-color: var(--color-boton);
+}
+
+.discount{
+  color: var(--color-resaltado);
 }
 
 

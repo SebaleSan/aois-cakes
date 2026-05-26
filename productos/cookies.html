@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aoi's Cakes</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <div>
+        <div class="top-bar-content">
+            <a href="index.html">
+            <img src="../img/logoAois.png" alt="Logo de Aoi's Cakes" class="logo">
+            </a>
+            <div>
+                <nav class="nav-top">
+                    
+                        <a href="#home">Inicio</a>
+                        <a href="#menu">Menú</a>
+                        <a href="#contact">Contacto</a>
+                        <a href="#about">Sobre Nosotros</a>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>   
+
+    <main>
+        <section>
+            <div class="container">
+                <h1>Galletas</h1>
+                <p>Puedes escoger entre nuestros productos de temporada o contactarnos para galletas personalizadas.</p>
+                <p class="product-intro">Galletas temporada otoño disponibles por tiempo limitado!</p>
+            </div>
+
+            
+        </section>
+<section id="product-section">
+    <div class="container">    
+            <div class="product-container">
+                <div class="box-img">
+                    <img class="product-img" src="../img/catering/1000017786.jpg" alt="mini pie de limon">
+                </div>
+
+                <div class="product-info">
+                    <h2>Mini Lemon</h2>
+                    <p>Mini Lemon pie relleno de crema de limon, con cobertura de merengue. </p>
+                    <p>$10.000</p>
+                    <p class="discount">Con descuento 10%</p>
+                    <p>Cantidad: 12 ud.</p>
+                    <a href="" class="product-btn">Agregar al carro</a>
+                </div>
+                
+                
+            </div>    
+        
+
+        
+            <div class="product-container">
+                <div class="box-img">
+                    <img class="product-img" src="../img/catering/1000164318 - copia.jpg" alt="dulces chilenos variados">
+                </div>
+
+                <div class="product-info">
+                    <h2>Dulces Chilenos</h2>
+                    <p>Variedad de dulces chilenos tipicos.</p>
+                    <p>$14.600</p>
+                    <p class="discount">Con descuento 10%</p>
+                    <p>Cantidad: 12 ud.</p>
+                    <a href="" class="product-btn">Agregar al carro</a>
+                </div>
+                
+                
+            </div>    
+        
+
+        
+            <div class="product-container">
+                <div class="box-img">
+                    <img class="product-img" src="../img/catering/1000051665 - copia.jpg" alt="mini tartaleta de frutas">
+                </div>
+
+                <div class="product-info">
+                    <h2>Mini Tartaleta de Frutas</h2>
+                    <p>Mini pie con frutas de temporada, relleno con crema pastelera. </p>
+                    <p>$18.670</p>
+                    <p class="discount">Con descuento 9%</p>
+                    <p>Cantidad: 12 ud.</p>
+                    <a href="" class="product-btn">Agregar al carro</a>
+                </div>
+                
+                
+            </div>    
+    </div>
+</section>    
+
+    </main>
+
+    <footer class="footer">
+        <img src="../img/logoAois.png" alt="logo aois cakes">
+        <div>
+            
+            <a href="https://www.facebook.com/AoisCakes">Facebook</a> 
+            <a href="https://www.instagram.com/AoisCakes">Instagram</a> 
+            <a href="https://www.twitter.com/AoisCakes" >WhatsApp</a>
+
+        </div>
+       <p>&copy; 2026 Aoi's Cakes. Todos los derechos reservados.</p>
+    </footer>
+
+     <script>
+        
+        const topBar = document.querySelector('.top-bar-content');
+        const menuSection = document.querySelector('#product-section');
+
+        window.addEventListener('scroll', () => {
+          
+            const menuPosition = menuSection.offsetTop;
+          
+            const scrollPosition = window.scrollY;
+
+           
+            if (scrollPosition > 200) {
+                topBar.classList.add('scrolled');
+            } else {
+                topBar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
