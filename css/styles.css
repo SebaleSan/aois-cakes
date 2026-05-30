@@ -44,8 +44,9 @@ main {
 }
 
 section {
-    display: grid;
+    display: block;
     margin: auto;
+    padding: 20px;
 }
 
 
@@ -173,30 +174,24 @@ SECCION ABOUT
 
 
 
-#about{
-  display: grid;
-  max-width: 1200px;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-
-}
-
-
-#about h2 {
+#about {
   text-align: center;
-  margin-bottom: 20px;
-}
-
-#about p {
-  max-width: 600px;      
-  margin: 0 auto 20px;   
-  text-align: center;    
-  line-height: 1.6;
 }
 
 #about img {
   width: 100%;  
   object-fit: cover; 
+  border-radius: 10px;
+}
+
+#about h2 {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+#about p {
+  text-align: left;
+  line-height: 1.6;
 }
 
 
@@ -210,21 +205,16 @@ SECCION CONTACT
 */
 
 #contact {
-  display: grid;
-  max-width: 1200px;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-
+  text-align: center;
 }
 
-
-#contact h4{
+#contact h4 {
   margin: 0px;
   text-align: left;
 }
 
-#contact p{
-  text-align: center;
+#contact p {
+  text-align: left;
 }
 
 
@@ -278,21 +268,16 @@ FOOTER
 
 
 #menu {
-    display: flex;
+    text-align: center;
 }
 
 /*
 ================================
-CARD CONTAINER
+CARD CONTAINER - BOOTSTRAP ROW
 ================================
 */
-.card-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 0px;
+.row {
+  gap: 20px !important;
 }
 
 
@@ -348,11 +333,7 @@ CARDS
 
 
 .container {
-  display: grid;
-  text-align: center;
-  margin: 0 auto;
-  max-width: 1200px;
-  gap: 40px;
+  padding: 0 20px;
 }
 
 .container a {
