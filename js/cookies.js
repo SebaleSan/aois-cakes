@@ -8,7 +8,8 @@ const productos = [
     precio: 2900,
     cantidad: "1 ud.",
     descuento: "Compra desde 12 ud. 15% desc",
-    detalles: "Galleta suave y esponjosa con generosos trozos de Oreo"
+    detalles: "Galleta suave y esponjosa con generosos trozos de Oreo",
+    categoria: "cookies"
   },
   {
     id: 2,
@@ -18,7 +19,8 @@ const productos = [
     precio: 16000,
     cantidad: "1 caja",
     descuento: "Fuera de temporada",
-    detalles: "Surtido variado de galletas gourmet con diferentes sabores y texturas"
+    detalles: "Surtido variado de galletas gourmet con diferentes sabores y texturas",
+    categoria: "cookies"
   },
   {
     id: 3,
@@ -28,7 +30,8 @@ const productos = [
     precio: 3000,
     cantidad: "1 ud.",
     descuento: "Disponibles hasta el 12 de junio",
-    detalles: "Galleta decorada con diseño personalizado de Jojo's"
+    detalles: "Galleta decorada con diseño personalizado de Jojo's",
+    categoria: "cookies"
   }
 ];
 

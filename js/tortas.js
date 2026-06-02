@@ -8,7 +8,8 @@ const productos = [
     precio: 55000,
     personas: 10,
     sabor: "Chocolate con crema cookie&cream",
-    detalles: "Diseño vintage personalizado con ositos enamorados"
+    detalles: "Diseño vintage personalizado con ositos enamorados",
+    categoria: "tortas"
   },
   {
     id: 2,
@@ -18,7 +19,8 @@ const productos = [
     precio: 120000,
     personas: 40,
     sabor: "Bizcocho de amapola con crema pastelera",
-    detalles: "Dos pisos, flores naturales, diseño elegante"
+    detalles: "Dos pisos, flores naturales, diseño elegante",
+    categoria: "tortas"
   },
   {
     id: 3,
@@ -28,7 +30,8 @@ const productos = [
     precio: 68000,
     personas: 15,
     sabor: "Bizcocho de zanahoria con crema bon o bon",
-    detalles: "Topper de galleta decorada con diseño de espada"
+    detalles: "Topper de galleta decorada con diseño de espada",
+    categoria: "tortas"
   }
 ];
 

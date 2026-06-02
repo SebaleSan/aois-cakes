@@ -8,7 +8,8 @@ const productos = [
     precio: 10000,
     cantidad: "12 ud.",
     descuento: "Con descuento 10%",
-    detalles: "Pie crujiente con crema de limón ácida y merengue esponjoso"
+    detalles: "Pie crujiente con crema de limón ácida y merengue esponjoso",
+    categoria: "catering"
   },
   {
     id: 2,
@@ -18,7 +19,8 @@ const productos = [
     precio: 14600,
     cantidad: "12 ud.",
     descuento: "Con descuento 10%",
-    detalles: "Surtido de clásicos dulces chilenos de temporada"
+    detalles: "Surtido de clásicos dulces chilenos de temporada",
+    categoria: "catering"
   },
   {
     id: 3,
@@ -28,7 +30,8 @@ const productos = [
     precio: 18670,
     cantidad: "12 ud.",
     descuento: "Con descuento 9%",
-    detalles: "Tartaleta crujiente con frutas frescas y crema pastelera suave"
+    detalles: "Tartaleta crujiente con frutas frescas y crema pastelera suave",
+    categoria: "catering"
   }
 ];
 

@@ -50,9 +50,9 @@ function cargarDetalleProducto() {
         <button class="btn btn-primary btn-lg mb-2" onclick="agregarAlCarro(${producto.id})">
           Agregar al Carro
         </button>
-        <button class="btn btn-outline-secondary btn-lg" onclick="contactarVenta()">
+        ${producto.categoria === 'tortas' ? `<button class="btn btn-outline-secondary btn-lg" onclick="contactarVenta()">
           Contactar para Realizar Pedido
-        </button>
+        </button>` : ''}
       </div>
       
       <div class="alert alert-info mt-4" role="alert">
