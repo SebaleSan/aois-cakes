@@ -4,138 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aoi's Cakes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/cookies.js" defer></script>
 </head>
 <body>
 
    <nav class="navbar navbar-expand-lg custom-navbar">
-  <div class="container-fluid top-bar-content">
-    
-    <a class="navbar-brand" href="index.html">
-      <img src="img/logoAois.png" alt="Logo de Aoi's Cakes" class="logo">
-    </a>
+    <div class="container-fluid top-bar-content">
+      <a class="navbar-brand" href="../index.html">
+        <img src="../img/logoAois.png" alt="Logo de Aoi's Cakes" class="logo" />
+      </a>
 
-  
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    
-    <div class="collapse navbar-collapse nav-top" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">Sobre Nosotros</a></li>
-        <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
-      </ul>
+      <div class="collapse navbar-collapse nav-top" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">Inicio</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="../#menu">Menú</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="../#contact">Contacto</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../#about">Sobre Nosotros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../registro.html">Registrarse</a>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
-</nav>  
+  </nav> 
 
     <main>
-        <section>
+        <section class="py-5 bg-light">
             <div class="container">
-                <h1>Galletas</h1>
-                <p>Puedes escoger entre nuestros productos de temporada o contactarnos para galletas personalizadas.</p>
-                <p class="product-intro">Galletas temporada otoño disponibles por tiempo limitado!</p>
+                <h1 class="display-4 mb-3">Galletas</h1>
+                <p class="lead">Puedes escoger entre nuestros productos de temporada o contactarnos para galletas personalizadas.</p>
+                <p class="text-muted">Galletas temporada otoño disponibles por tiempo limitado!</p>
             </div>
-
-            
         </section>
-<section id="product-section">
-    <div class="container">    
-            <div class="product-container">
-                <div class="box-img">
-                    <img class="product-img" src="../img/galletas/1000045912-copia.jpg" alt="galletas tipo new york">
-                </div>
 
-                <div class="product-info">
-                    <h2>Galletas New York Oreo</h2>
-                    <p>Galletas New York de 100grms!. Con trozos de galleta oreo. </p>
-                    <p>$2900</p>
-                    <p class="discount">Compra desde 12 ud. 15% desc</p>
-                    <p>Cantidad: 1 ud.</p>
-                    <a href="" class="product-btn">Agregar al carro</a>
+        <section id="product-section" class="py-5">
+            <div class="container">
+                <div id="products-container" class="row g-4">
+                    <!-- Los productos se cargan aquí dinámicamente con JavaScript -->
                 </div>
-                
-                
-            </div>    
-        
-
-        
-            <div class="product-container">
-                <div class="box-img">
-                    <img class="product-img" src="../img/galletas/1000248584 - copia.jpg" alt="galletas variadas con relleno">
-                </div>
-
-                <div class="product-info">
-                    <h2>Galletas variadas</h2>
-                    <p>Pack de 25 galletas dia de la madre</p>
-                    <p>$16.000</p>
-                    <p class="discount">Fuera de temporada</p>
-                    <p>Cantidad: 1 caja.</p>
-                    <a href="" class="product-btn">Agregar al carro</a>
-                </div>
-                
-                
-            </div>    
-        
-
-        
-            <div class="product-container">
-                <div class="box-img">
-                    <img class="product-img" src="../img/galletas/1000250908 - copia.jpg" alt="galletas tematica jojo's">
-                </div>
-
-                <div class="product-info">
-                    <h2>Galletas Personalizadas </h2>
-                    <p>Galletas con tematica Jojo's. </p>
-                    <p>$3000</p>
-                    <p class="discount">Disponibles hasta el 12 de junio.</p>
-                    <p>Cantidad: 1 ud.</p>
-                    <a href="" class="product-btn">Agregar al carro</a>
-                </div>
-                
-                
-            </div>    
-    </div>
-</section>    
+            </div>
+        </section>
+    </main>    
 
     </main>
 
-    <footer class="footer">
-        <img src="../img/logoAois.png" alt="logo aois cakes">
-        <div>
-            
-            <a href="https://www.facebook.com/AoisCakes">Facebook</a> 
-            <a href="https://www.instagram.com/AoisCakes">Instagram</a> 
-            <a href="https://www.twitter.com/AoisCakes" >WhatsApp</a>
-
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <img src="../img/logoAois.png" alt="logo aois cakes" style="height: 50px;">
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h6 class="text-uppercase mb-3">Síguenos</h6>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/AoisCakes" class="text-white text-decoration-none">Facebook</a>
+                        <a href="https://www.instagram.com/AoisCakes" class="text-white text-decoration-none">Instagram</a>
+                        <a href="https://www.twitter.com/AoisCakes" class="text-white text-decoration-none">WhatsApp</a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p>&copy; 2026 Aoi's Cakes. Todos los derechos reservados.</p>
+                </div>
+            </div>
         </div>
-       <p>&copy; 2026 Aoi's Cakes. Todos los derechos reservados.</p>
     </footer>
-
-     <script>
-        
-        const topBar = document.querySelector('.top-bar-content');
-        const menuSection = document.querySelector('#product-section');
-
-        window.addEventListener('scroll', () => {
-          
-            const menuPosition = menuSection.offsetTop;
-          
-            const scrollPosition = window.scrollY;
-
-           
-            if (scrollPosition > 200) {
-                topBar.classList.add('scrolled');
-            } else {
-                topBar.classList.remove('scrolled');
-            }
-        });
-    </script>
 
 </body>
 </html>
