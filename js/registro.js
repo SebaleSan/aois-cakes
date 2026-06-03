@@ -85,7 +85,6 @@ document.addEventListener("DOMContentLoaded", function () {
     */
     if (!validarCampoTexto(inputNombre)) formularioValido = false;
     if (!validarCampoTexto(inputUsuario)) formularioValido = false;
-    if (!validarCampoTexto(inputDireccion)) formularioValido = false;
 
     /*
       Validamos correo.
