@@ -23,7 +23,7 @@ function cargarDetalleProducto() {
     </div>
     
     <div class="col-md-6">
-      <h1 class="display-5 mb-4">${producto.nombre}</h1>
+      <h1 class="display-6 mb-4">${producto.nombre}</h1>
       
       <div class="mb-4">
         <p class="fs-5 text-muted mb-2">
@@ -56,7 +56,7 @@ function cargarDetalleProducto() {
       </div>
       
       <div class="alert alert-info mt-4" role="alert">
-        <strong>Nota:</strong> Para realizar tu pedido, contáctanos por nuestras redes sociales o WhatsApp.
+        <strong>Nota:</strong> Para cualquier duda no dudes en contactarnos por nuestras redes sociales
       </div>
     </div>
   `;
