@@ -424,6 +424,49 @@ catalog
 
 
 /* ========================================================= */
+/* LOGIN Y ALERTAS */
+/* ========================================================= */
+
+
+.toast-custom {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 5px;
+  color: white;
+  font-weight: 500;
+  animation: slideIn 0.3s ease-in;
+  z-index: 9999;
+  max-width: 300px;
+}
+
+.toast-custom-success {
+  background: #4CAF50 !important;
+}
+
+.toast-custom-error {
+  background: #f44336 !important;
+}
+
+.toast-custom-info {
+  background: #2196F3 !important;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+
+/* ========================================================= */
 /* ANIMACIONES CSS */
 /* ========================================================= */
 
