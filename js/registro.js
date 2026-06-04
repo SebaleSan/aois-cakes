@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const inputConfirmarPassword = document.getElementById("confirmarPassword");
   const inputFechaNacimiento = document.getElementById("fechaNacimiento");
   const inputDireccion = document.getElementById("direccion");
+  const inputRole = "cliente";
 
   /*
     Este contenedor se usará para mostrar mensajes generales.
