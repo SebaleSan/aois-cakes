@@ -126,28 +126,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /*
-      Si llegamos hasta aquí, el formulario está correcto.
-      Creamos un objeto con los datos del usuario.
+      Se crea una lista de usuarios que se guarda en localStorage
     */
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
     const usuarioRegistrado = {
       nombre: nombre,
       usuario: usuario,
       correo: correo,
+      password : password,
       fechaNacimiento: fechaNacimiento,
       direccion: direccion,
       fechaRegistro: new Date().toLocaleString()
     };
 
-    /*
-      Guardamos los datos en localStorage como simulación.
-      Esto NO reemplaza una base de datos real.
-      Solo sirve para practicar almacenamiento local.
-    */
-    localStorage.setItem("usuarioRegistrado", JSON.stringify(usuarioRegistrado));
+    users.push(usuarioRegistrado);
+    
+    localStorage.setItem("users", JSON.stringify(users));
 
-    /*
-      Mostramos mensaje de éxito.
-    */
+
     mostrarAlerta(
       `Registro exitoso. Bienvenido/a, ${nombre}.`,
       "success"
