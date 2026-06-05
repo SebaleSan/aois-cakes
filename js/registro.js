@@ -1,17 +1,4 @@
-/*
-  registro.js
-  Ejercicio Semana 2 - Registro Gamer
 
-  Objetivo:
-  - Leer datos desde un formulario.
-  - Validar campos obligatorios.
-  - Validar correo.
-  - Validar contraseña.
-  - Validar edad mínima.
-  - Mostrar feedback visual con Bootstrap.
-  - Manipular clases CSS desde JavaScript.
-  - Guardar una simulación del registro en localStorage.
-*/
 
 /*
   DOMContentLoaded espera a que el HTML esté completamente cargado.
