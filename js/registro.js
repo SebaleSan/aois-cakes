@@ -1,21 +1,9 @@
 
-
-/*
-  DOMContentLoaded espera a que el HTML esté completamente cargado.
-  Esto evita errores al intentar buscar elementos que todavía no existen.
-*/
 document.addEventListener("DOMContentLoaded", function () {
 
-  /*
-    Seleccionamos el formulario completo.
-    Usamos const porque esta referencia no será reasignada.
-  */
   const formulario = document.getElementById("formRegistro");
 
-  /*
-    Seleccionamos cada input.
-    Cada constante guarda el elemento HTML completo, no solo el texto.
-  */
+ 
   const inputNombre = document.getElementById("nombre");
   const inputUsuario = document.getElementById("usuario");
   const inputCorreo = document.getElementById("correo");
@@ -25,31 +13,19 @@ document.addEventListener("DOMContentLoaded", function () {
   const inputDireccion = document.getElementById("direccion");
   const inputRole = "cliente";
 
-  /*
-    Este contenedor se usará para mostrar mensajes generales.
-  */
+
   const alertaGeneral = document.getElementById("alertaGeneral");
 
-  /*
-    Evento submit:
-    Se ejecuta cuando el usuario intenta enviar el formulario.
-  */
+ 
   formulario.addEventListener("submit", function (event) {
 
-    /*
-      Evitamos que el formulario recargue la página.
-      Primero queremos validar con JavaScript.
-    */
+
     event.preventDefault();
 
-    /*
-      Capturamos los valores escritos por el usuario.
-      .value obtiene el valor del input.
-      .trim() elimina espacios al inicio y al final.
-    */
+   
     const nombre = inputNombre.value.trim();
     const usuario = inputUsuario.value.trim();
-    const correo = inputCorreo.value.trim();
+    const correo = inputCorreo.value.trim().toLowerCase();
     const password = inputPassword.value;
     const confirmarPassword = inputConfirmarPassword.value;
     const fechaNacimiento = inputFechaNacimiento.value;
@@ -151,20 +127,17 @@ document.addEventListener("DOMContentLoaded", function () {
       "success"
     );
 
-    /*
-      Limpiamos el formulario.
-    */
+
     formulario.reset();
 
-    /*
-      Quitamos clases visuales después de limpiar.
-    */
+   
     limpiarEstadosVisuales();
 
-    /*
-      Mostramos en consola el objeto guardado para depuración.
-    */
-    console.log("Usuario registrado:", usuarioRegistrado);
+    alert("Registro exitoso. Ahora puedes iniciar sesión.");
+
+    window.location.href = "login.html";
+
+   
   });
 
   /*
@@ -196,8 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /*
-      Si el estudiante cambia la contraseña, también conviene volver a validar
-      la confirmación.
+     validacion cambio de password
     */
     validarCoincidenciaPassword();
   });
