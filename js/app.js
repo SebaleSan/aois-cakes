@@ -44,7 +44,7 @@ function guardarUsuarios(users) {
 
 
 
-//Obtener la sesion actual
+//Guardar sesion actual en session storage
 
 function obtenerSesion() {
   return JSON.parse(sessionStorage.getItem(KEY_SESION));
@@ -67,6 +67,34 @@ function guardarSesion(usuario) {
 function cerrarSesion() {
   sessionStorage.removeItem(KEY_SESION);
   window.location.href = "login.html";
+}
+
+
+//
+// Bloqueo de paginas segun rol
+//
+function protegerPagina(rolesPermitidos) {
+  const sesion = obtenerSesion();
+
+  // Si no hay sesión activa, el usuario debe iniciar sesión.
+  if (!sesion || !sesion.logueado) {
+    window.location.href = "login.html";
+    return null;
+  }
+
+  // Si la página exige roles específicos y el usuario no los tiene, se redirige.
+  if (rolesPermitidos && !rolesPermitidos.includes(sesion.rol)) {
+    if (sesion.rol === "admin") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "consulta.html";
+    }
+
+    return null;
+  }
+
+  // Si pasa las validaciones, devolvemos la sesión para usar sus datos.
+  return sesion;
 }
 
 
@@ -119,6 +147,11 @@ document.addEventListener("DOMContentLoaded", function () {
   inicializarMiniApp();
   actualizarMenu();
 });
+
+
+
+
+
 
 
 

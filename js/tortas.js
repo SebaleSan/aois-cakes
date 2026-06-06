@@ -14,7 +14,7 @@ const productos = [
   {
     id: 2,
     nombre: "Torta de Bodas",
-    imagen: "../img/galletas/1000248584 - copia.jpg",
+    imagen: "/img/tortas/tortabodas.jpg",
     descripcion: "Sabor bizcocho de amapola con crema pastelera vainilla, mermelada frambuesa y crema tipo cheesecake, diseño elegante con flores naturales, dos pisos de altura para 40 personas.",
     precio: 120000,
     personas: 40,
