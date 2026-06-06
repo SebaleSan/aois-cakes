@@ -102,10 +102,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /*
-      Se crea una lista de usuarios que se guarda en localStorage
+      Se obtienen los usuarios desde localStorage y se añade el nuevo usuario
     */
-
-    let users = JSON.parse(localStorage.getItem("users")) || [];
 
     const usuarioRegistrado = {
       nombre: nombre,
@@ -117,15 +115,33 @@ document.addEventListener("DOMContentLoaded", function () {
       fechaRegistro: new Date().toLocaleString()
     };
 
+    let users = obtenerUsuarios();
+
+    const correoExiste = users.some(u => u.correo === correo);
+    if (correoExiste) {
+      marcarInvalido(inputCorreo);
+      mostrarAlerta(
+        "Este correo ya está registrado.",
+        "danger"
+      );
+      return;
+    }
+
+    const usuarioExiste = users.some(u => u.usuario.toLowerCase() === usuario.toLowerCase());
+    if (usuarioExiste) {
+      marcarInvalido(inputUsuario);
+      mostrarAlerta(
+        "Este nombre de usuario ya está en uso.",
+        "danger"
+      );
+      return;
+    }
+
+
     users.push(usuarioRegistrado);
-    
-    localStorage.setItem("users", JSON.stringify(users));
+    guardarUsuarios(users);
 
 
-    mostrarAlerta(
-      `Registro exitoso. Bienvenido/a, ${nombre}.`,
-      "success"
-    );
 
 
     formulario.reset();
