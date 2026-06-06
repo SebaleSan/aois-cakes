@@ -43,6 +43,35 @@ function guardarUsuarios(users) {
 
 
 
+
+//Obtener la sesion actual
+
+function obtenerSesion() {
+  return JSON.parse(sessionStorage.getItem(KEY_SESION));
+}
+
+function guardarSesion(usuario) {
+ 
+  const sesion = {
+    logueado: true,
+    nombre: usuario.nombre,
+    usuario: usuario.usuario,
+    correo: usuario.correo,
+    rol: usuario.rol
+  };
+
+  sessionStorage.setItem(KEY_SESION, JSON.stringify(sesion));
+}
+
+// Cierra la sesión eliminando los datos desde sessionStorage.
+function cerrarSesion() {
+  sessionStorage.removeItem(KEY_SESION);
+  window.location.href = "login.html";
+}
+
+
+
+
 //funcion para manejar menu
 function actualizarMenu() {
   const menu = document.getElementById("menuNavegacion");
@@ -54,10 +83,12 @@ function actualizarMenu() {
 
   // Menú para usuarios sin sesión activa.
   if (!sesion || !sesion.logueado) {
-    menu.innerHTML = `
-      <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-      <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
-      <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
+    menu.innerHTML = `<li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="../#menu">Menú</a></li>
+        <li class="nav-item"><a class="nav-link" href="../#contact">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="../#about">Sobre Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="../registro.html">Registrarse</a></li>
+        <li class="nav-item"><a class="nav-link" href="../login.html">Log in</a></li>
     `;
     return;
   }
