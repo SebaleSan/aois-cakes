@@ -96,18 +96,22 @@ function actualizarMenu() {
   // Menú para usuario administrador.
   if (sesion.rol === "admin") {
     menu.innerHTML = `
-      <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-      <li class="nav-item"><a class="nav-link" href="admin.html">Panel Admin</a></li>
-      <li class="nav-item"><button class="btn btn-outline-light btn-sm ms-lg-2" onclick="cerrarSesion()">Cerrar sesión</button></li>
+      <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+      <li class="nav-item"><a class="nav-link" href="../admin.html">Panel Admin</a></li>
+      <li class="nav-item"> <a class="nav-link" href="#" onclick="cerrarSesion()">Cerrar sesión</a></button></li>
     `;
     return;
   }
 
-  // Menú para usuario con rol consulta.
+  // Menu para cliente.
   menu.innerHTML = `
     <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-    <li class="nav-item"><a class="nav-link" href="consulta.html">Mis consultas</a></li>
-    <li class="nav-item"><button class="btn btn-outline-light btn-sm ms-lg-2" onclick="cerrarSesion()">Cerrar sesión</button></li>
+    <li class="nav-item"><a class="nav-link" href="perfil.html">Mi perfil</a></li>
+    <li class="nav-item"><a class="nav-link" href="../#menu">Menú</a></li>
+        <li class="nav-item"><a class="nav-link" href="../#contact">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="../#about">Sobre Nosotros</a></li>
+
+    <li class="nav-item"> <a class="nav-link" href="#" onclick="cerrarSesion()">Cerrar sesión</a></button></li>
   `;
 }
 

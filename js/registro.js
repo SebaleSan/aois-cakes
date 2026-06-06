@@ -112,7 +112,8 @@ document.addEventListener("DOMContentLoaded", function () {
       password : password,
       fechaNacimiento: fechaNacimiento,
       direccion: direccion,
-      fechaRegistro: new Date().toLocaleString()
+      fechaRegistro: new Date().toLocaleString(),
+      rol: "cliente"
     };
 
     let users = obtenerUsuarios();

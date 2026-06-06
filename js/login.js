@@ -1,76 +1,48 @@
 document.addEventListener("DOMContentLoaded", function () {
   const formLogin = document.getElementById("formLogin");
+  const inputUserName = document.getElementById("userName");
+  const inputPassword = document.getElementById("password");
 
   formLogin.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const userName = document.getElementById("userName").value.trim().toLowerCase();
-    const correo = document.getElementById("userName").value.trim().toLowerCase();
-    const password = document.getElementById("password").value;
+    const userName = inputUserName.value.trim();
+    const password = inputPassword.value;
 
-    let formularioValido = true;
-
-    if (estaVacio(userName)) {
-      marcarInvalido(
-        "userName",
-        "erroruserName",
-        "Debes ingresar tu usuario o userName.",
-      );
-      formularioValido = false;
-    } else if (!esuserNameValido(userName)) {
-      marcarInvalido(
-        "userName",
-        "erroruserName",
-        "Ingresa un usuario o userName valido.",
-      );
-      formularioValido = false;
-    } else {
-      marcarValido("userName", "erroruserName");
-    }
-
-    if (estaVacio(password)) {
-      marcarInvalido(
-        "password",
-        "errorPassword",
-        "Debes ingresar tu contraseña.",
-      );
-      formularioValido = false;
-    } else {
-      marcarValido("password", "errorPassword");
-    }
-
-    if (!formularioValido) {
+    // Validar que los campos no estén vacíos
+    if (!userName) {
+      alert("Debes ingresar tu usuario o email.");
       return;
     }
 
+    if (!password) {
+      alert("Debes ingresar tu contraseña.");
+      return;
+    }
+
+    // Obtener usuarios desde localStorage
     const usuarios = obtenerUsuarios();
 
+    // Buscar usuario por userName o correo
     const usuarioEncontrado = usuarios.find(
       (u) =>
-        (u.correo === correo || u.userName === userName) &&
+        (u.usuario === userName || u.correo === userName) &&
         u.password === password,
     );
 
     if (!usuarioEncontrado) {
-      marcarInvalido(
-        "userName",
-        "erroruserName",
-        "Usuario o contraseña incorrectos.",
-      );
-      marcarInvalido(
-        "password",
-        "errorPassword",
-        "Usuario o contraseña incorrectos.",
-      );
+      alert("Usuario o contraseña incorrectos.");
       return;
     }
 
+    // Guardar sesión
     guardarSesion(usuarioEncontrado);
 
+    // Redirigir según el rol
     if (usuarioEncontrado.rol === "admin") {
       window.location.href = "admin.html";
     } else {
-      window.location.href = "consulta.html";
+      window.location.href = "index.html";
     }
   });
 });
