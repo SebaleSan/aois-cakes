@@ -252,9 +252,10 @@ document.addEventListener("DOMContentLoaded", function () {
   function validarPassword(password) {
     const tieneMayuscula = /[A-Z]/.test(password);
     const tieneNumero = /[0-9]/.test(password);
+    const tieneEspecial = /[^A-Za-z0-9]/.test(password);
     const largoValido = password.length >= 6 && password.length <= 18;
 
-    return tieneMayuscula && tieneNumero && largoValido;
+    return tieneMayuscula && tieneNumero && largoValido && tieneEspecial;
   }
 
   /*
