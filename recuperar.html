@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aoi's Cakes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js" defer></script>
+    
+
+    
+    
+
+</head>
+<body>
+
+  
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid top-bar-content">
+    
+    <a class="navbar-brand" href="/index.html">
+      <img src="../img/logoAois.png" alt="Logo de Aoi's Cakes" class="logo">
+    </a>
+
+  
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    
+    <div class="collapse navbar-collapse nav-top" id="navbarNav">
+      <ul class="navbar-nav ms-auto" id="menuNavegacion">
+      </ul>
+    </div>
+  </div>
+</nav>
+  
+
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+
+      <!--
+        col-12: celular.
+        col-md-8: tablet.
+        col-lg-5: escritorio.
+      -->
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card shadow">
+          <div class="card-body">
+            <h1 class="h3 text-center mb-4">Recuperar contraseña</h1>
+
+            
+
+            <form id="formRecuperar" novalidate>
+
+            
+              <div class="mb-3">
+                <label for="correo" class="form-label">Correo</label>
+                <input type="email" class="form-control" id="correo" placeholder="cliente@gmail.com">
+                <div class="invalid-feedback" id="errorCorreo"></div>
+              </div>
+
+              
+              <div class="mb-3">
+                <label for="nuevoPassword" class="form-label">Nueva contraseña</label>
+                <input type="password" class="form-control" id="nuevoPassword" placeholder="Nueva contraseña">
+                <div class="invalid-feedback" id="errorNuevoPassword"></div>
+              </div>
+
+              
+              <div class="mb-3">
+                <label for="confirmarPassword" class="form-label">Confirmar nueva contraseña</label>
+                <input type="password" class="form-control" id="confirmarPassword" placeholder="Repite la nueva contraseña">
+                <div class="invalid-feedback" id="errorConfirmar"></div>
+              </div>
+
+              <!-- Botón que ejecuta el submit controlado por recuperar.js -->
+              <button type="submit" class="btn btn-warning w-100">Actualizar contraseña</button>
+            </form>
+
+            <hr>
+
+            <!-- Enlace para volver al inicio de sesión -->
+            <p class="text-center mb-0">
+              <a href="login.html">Volver al login</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <script src="js/app.js" defer></script>
+    <script src="js/registro.js" defer></script>
+    <script src="js/recuperar.js" defer></script>
+
+    
+
+
+  
+
+
+    
+    <footer class="footer">
+        <img src="img/logoAois.png" alt="logo aois cakes">
+        <div>
+            
+            <a href="https://www.facebook.com/AoisCakes">Facebook</a> 
+            <a href="https://www.instagram.com/AoisCakes">Instagram</a> 
+            <a href="https://www.twitter.com/AoisCakes" >WhatsApp</a>
+
+        </div>
+       <p>&copy; 2026 Aoi's Cakes. Todos los derechos reservados.</p>
+    </footer>
+
+    
+
+</body>
+</html>
