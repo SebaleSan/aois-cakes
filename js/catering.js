@@ -42,7 +42,7 @@ function renderizarProductos() {
 
   productos.forEach(producto => {
     const col = document.createElement('div');
-    col.className = 'col-md-6 col-lg-4';
+    col.className = 'col-12 col-sm-6 col-md-6 col-lg-4';
     
     const card = document.createElement('div');
     card.className = 'card h-100 shadow-sm cursor-pointer producto-card';
@@ -50,7 +50,8 @@ function renderizarProductos() {
     card.dataset.productId = producto.id;
     
     card.innerHTML = `
-      <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}" style="height: 300px; object-fit: cover;">
+    
+      <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}" style="height: 200px; object-fit: cover;">
       <span class="badge bg-primary position-absolute top-0 start-0 m-2">Disponible express</span>
       <div class="card-body d-flex flex-column">
         <h5 class="card-title">${producto.nombre}</h5>
@@ -58,8 +59,9 @@ function renderizarProductos() {
         <p class="text-muted small mb-2">${producto.cantidad}</p>
         <p class="fs-5 fw-bold text-primary mt-auto">$${producto.precio.toLocaleString('es-CL')}</p>
         <p class="badge bg-success mb-2">${producto.descuento}</p>
-        <button class="btn btn-primary w-100 mt-2" onclick="event.stopPropagation();">Agregar al carro</button>
+        <button class="btn btn-primary w-100 mt-2" onclick="agregarAlCarro(${producto.id});">Agregar al carro</button>
       </div>
+
     `;
     
     // Agregar event listener para mostrar detalles
