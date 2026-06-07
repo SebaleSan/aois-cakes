@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,68 +10,118 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js" defer></script>
     <script src="js/admin.js" defer></script>
-    
 
-    
-    
+
+
+
 
 </head>
+
 <body>
 
-  
-<nav class="navbar navbar-expand-lg custom-navbar">
-  <div class="container-fluid top-bar-content">
-    
-    <a class="navbar-brand" href="/index.html">
-      <img src="../img/logoAois.png" alt="Logo de Aoi's Cakes" class="logo">
-    </a>
 
-  
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid top-bar-content">
 
-    
-    <div class="collapse navbar-collapse nav-top" id="navbarNav">
-      <ul class="navbar-nav ms-auto" id="menuNavegacion">
-      </ul>
-    </div>
-  </div>
-</nav>
-  
+            <a class="navbar-brand" href="/index.html">
+                <img src="../img/logoAois.png" alt="Logo de Aoi's Cakes" class="logo">
+            </a>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <div class="collapse navbar-collapse nav-top" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="menuNavegacion">
+                </ul>
+            </div>
+        </div>
+    </nav>
+
 
 
     <main class="container">
         <section class="mb-4">
-      <h1 class="h2">Panel de control</h1>
+            <h1 class="h2">Panel de control</h1>
 
-      <p id="mensajeAdmin" class="lead"></p>
+            <p id="mensajeAdmin" class="lead"></p>
 
+            </div>
+        </section>
+
+        <section class="row">
+
+            <div class="col-12 col-lg-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h2 class="h4">Usuarios registrados</h2>
+
+                        
+                        <div class="table-responsive">
+
+                            <table class="table table-striped align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Rol</th>
+                                    </tr>
+                                </thead>
+
+             
+                                <tbody id="tablaUsuarios">
+                               
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div class="col-12 col-lg-6 mb-4">
+        <div class="card shadow">
+          <div class="card-body">
+            <h2 class="h4">Carros de compra</h2>
+
+            <p class="text-muted">
+              Carros de compra temporales
+            </p>
+            <div id="carritosContainer"></div>
+            
+            
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
 
 
-    
+        </section>
+
+
     </main>
 
     <script src="js/app.js" defer></script>
 
 
-    
+
     <footer class="footer">
         <img src="img/logoAois.png" alt="logo aois cakes">
         <div>
-            
-            <a href="https://www.facebook.com/AoisCakes">Facebook</a> 
-            <a href="https://www.instagram.com/AoisCakes">Instagram</a> 
-            <a href="https://www.twitter.com/AoisCakes" >WhatsApp</a>
+
+            <a href="https://www.facebook.com/AoisCakes">Facebook</a>
+            <a href="https://www.instagram.com/AoisCakes">Instagram</a>
+            <a href="https://www.twitter.com/AoisCakes">WhatsApp</a>
 
         </div>
-       <p>&copy; 2026 Aoi's Cakes. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Aoi's Cakes. Todos los derechos reservados.</p>
     </footer>
 
-    
+
 
 </body>
+
 </html>
