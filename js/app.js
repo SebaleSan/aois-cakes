@@ -270,6 +270,9 @@ function finalizarCompra() {
   mostrarCarrito();
 }
 
+
+
+
 document.addEventListener("DOMContentLoaded", mostrarCarrito);
 
 

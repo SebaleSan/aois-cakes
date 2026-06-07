@@ -50,6 +50,7 @@ function renderizarProductos() {
     card.dataset.productId = producto.id;
     
     card.innerHTML = `
+    <div class="card">
       <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}" style="height: 200px; object-fit: cover;">
       <span class="badge bg-primary position-absolute top-0 start-0 m-2">Disponible express</span>
       <div class="card-body d-flex flex-column">
@@ -60,6 +61,7 @@ function renderizarProductos() {
         <p class="badge bg-success mb-2">${producto.descuento}</p>
         <button class="btn btn-primary w-100 mt-2" onclick="agregarAlCarro(${producto.id});">Agregar al carro</button>
       </div>
+    </div>
     `;
     
     // Agregar event listener para mostrar detalles
