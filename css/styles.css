@@ -56,12 +56,16 @@ section {
 }
 
 
+
+
+
+
 /*BARRA SUPERIOR FIJA*/
 .top-bar-content{
-
-    position: fixed;
+   position: fixed;
     top: 0;
     left: 0px;
+    right: 0px;
     width: 100%;             
     background-color: var(--color-principal); 
     display: flex;
@@ -70,7 +74,7 @@ section {
     z-index: 1000;
     height: 100px;    
     box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-    transition: all 0.3s ease;
+    transition: all 0.3s ease; 
 }
 
 /* Estado scrolled - Barra pequena */
@@ -369,6 +373,12 @@ catalog
     text-decoration: none;
     color: var(--color-texto);
 }
+#products-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+
 
 
 /* ========================================================= */
@@ -580,7 +590,7 @@ catalog
   }
 
   .card {
-    min-width: 0;
+    min-width: auto;
   }
 
   .card img {
@@ -604,3 +614,10 @@ catalog
   }
 }
 
+
+
+
+
+* {
+    outline: 1px solid red;
+}
