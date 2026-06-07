@@ -64,34 +64,10 @@ function cargarDetalleProducto() {
   detalleContainer.innerHTML = html;
 }
 
-// Función para agregar al carrito
-function agregarAlCarro(productoId) {
-  // Obtener carrito del localStorage
-  let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
-  
-  // Obtener el producto del sessionStorage
-  const productoJSON = sessionStorage.getItem('productoActual');
-  const producto = JSON.parse(productoJSON);
-  
-  // Agregar al carrito
-  carrito.push(producto);
-  localStorage.setItem('carrito', JSON.stringify(carrito));
-  
-  // Mostrar confirmación
-  const btn = event.target;
-  const textoOriginal = btn.textContent;
-  btn.textContent = '✓ Agregado al Carro';
-  btn.disabled = true;
-  btn.classList.add('btn-success');
-  btn.classList.remove('btn-primary');
-  
-  setTimeout(() => {
-    btn.textContent = textoOriginal;
-    btn.disabled = false;
-    btn.classList.remove('btn-success');
-    btn.classList.add('btn-primary');
-  }, 2000);
-}
+
+
+
+
 
 
 function contactarVenta() {
