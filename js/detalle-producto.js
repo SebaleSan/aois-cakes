@@ -18,7 +18,7 @@ function cargarDetalleProducto() {
   
   // Crear el HTML con los detalles del producto
   const html = `
-    <div class="col-md-6 mb-4">
+    <div class=" col-12 col-md-6 mb-4">
       <img src="${producto.imagen}" class="img-fluid rounded" alt="${producto.nombre}">
     </div>
     
