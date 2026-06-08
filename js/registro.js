@@ -219,49 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 50);
   });
 
-  /*
-    FUNCIÓN: validarCampoTexto
-    Revisa si un input de texto tiene contenido real.
-  */
-  function validarCampoTexto(input) {
-    if (input.value.trim() === "") {
-      marcarInvalido(input);
-      return false;
-    }
 
-    marcarValido(input);
-    return true;
-  }
-
-  /*
-    FUNCIÓN: validarCorreo
-    Usa una expresión regular sencilla para validar formato de email.
-  */
-  function validarCorreo(correo) {
-    const patronCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return patronCorreo.test(correo);
-  }
-
-  /*
-    FUNCIÓN: validarPassword
-    Reglas:
-    - Debe tener entre 6 y 18 caracteres.
-    - Debe contener al menos una mayúscula.
-    - Debe contener al menos un número.
-  */
-  function validarPassword(password) {
-    const tieneMayuscula = /[A-Z]/.test(password);
-    const tieneNumero = /[0-9]/.test(password);
-    const tieneEspecial = /[^A-Za-z0-9]/.test(password);
-    const largoValido = password.length >= 6 && password.length <= 18;
-
-    return tieneMayuscula && tieneNumero && largoValido && tieneEspecial;
-  }
-
-  /*
-    FUNCIÓN: validarCoincidenciaPassword
-    Revisa que password y confirmación sean iguales.
-  */
   function validarCoincidenciaPassword() {
     if (
       inputConfirmarPassword.value !== "" &&
@@ -275,67 +233,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return false;
   }
 
-  /*
-    FUNCIÓN: calcularEdad
-    Calcula la edad considerando si la persona ya cumplió años este año.
-  */
-  function calcularEdad(fechaNacimiento) {
-    const hoy = new Date();
-    const nacimiento = new Date(fechaNacimiento);
+ 
 
-    let edad = hoy.getFullYear() - nacimiento.getFullYear();
-    const diferenciaMes = hoy.getMonth() - nacimiento.getMonth();
-
-    if (
-      diferenciaMes < 0 ||
-      (diferenciaMes === 0 && hoy.getDate() < nacimiento.getDate())
-    ) {
-      edad--;
-    }
-
-    return edad;
-  }
-
-  /*
-    FUNCIÓN: validarEdadMinima
-    Recibe una fecha y una edad mínima.
-  */
-  function validarEdadMinima(fechaNacimiento, edadMinima) {
-    if (fechaNacimiento === "") {
-      return false;
-    }
-
-    const fechaIngresada = new Date(fechaNacimiento);
-    const hoy = new Date();
-
-    /*
-      No permitimos fechas futuras.
-    */
-    if (fechaIngresada > hoy) {
-      return false;
-    }
-
-    const edad = calcularEdad(fechaNacimiento);
-    return edad >= edadMinima;
-  }
-
-  /*
-    FUNCIÓN: marcarValido
-    Agrega clases Bootstrap para marcar un input como correcto.
-  */
-  function marcarValido(input) {
-    input.classList.remove("is-invalid");
-    input.classList.add("is-valid");
-  }
-
-  /*
-    FUNCIÓN: marcarInvalido
-    Agrega clases Bootstrap para marcar un input como incorrecto.
-  */
-  function marcarInvalido(input) {
-    input.classList.remove("is-valid");
-    input.classList.add("is-invalid");
-  }
 
   /*
     FUNCIÓN: mostrarAlerta

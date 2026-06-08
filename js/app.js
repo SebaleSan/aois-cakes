@@ -87,7 +87,7 @@ function protegerPagina(rolesPermitidos) {
     if (sesion.rol === "admin") {
       window.location.href = "admin.html";
     } else {
-      window.location.href = "consulta.html";
+      window.location.href = "index.html";
     }
 
     return null;
@@ -148,6 +148,88 @@ document.addEventListener("DOMContentLoaded", function () {
   inicializarMiniApp();
   actualizarMenu();
 });
+
+// ============================================================
+// FUNCIONES DE VALIDACIÓN (globales, usadas en registro.js)
+// ============================================================
+
+function validarCampoTexto(input) {
+  if (input.value.trim() === "") {
+    marcarInvalido(input);
+    return false;
+  }
+  marcarValido(input);
+  return true;
+}
+
+function validarCorreo(correo) {
+  const patronCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return patronCorreo.test(correo);
+}
+
+function validarPassword(password) {
+  const tieneMayuscula = /[A-Z]/.test(password);
+  const tieneNumero   = /[0-9]/.test(password);
+  const tieneEspecial = /[^A-Za-z0-9]/.test(password);
+  const largoValido   = password.length >= 6 && password.length <= 18;
+  return tieneMayuscula && tieneNumero && largoValido && tieneEspecial;
+}
+
+function calcularEdad(fechaNacimiento) {
+  const hoy       = new Date();
+  const nacimiento = new Date(fechaNacimiento);
+  let edad = hoy.getFullYear() - nacimiento.getFullYear();
+  const diferenciaMes = hoy.getMonth() - nacimiento.getMonth();
+  if (diferenciaMes < 0 || (diferenciaMes === 0 && hoy.getDate() < nacimiento.getDate())) {
+    edad--;
+  }
+  return edad;
+}
+
+function validarEdadMinima(fechaNacimiento, edadMinima) {
+    if (fechaNacimiento === "") {
+      return false;
+    }
+
+    const fechaIngresada = new Date(fechaNacimiento);
+    const hoy = new Date();
+
+    if (fechaIngresada > hoy) {
+      return false;
+    }
+
+    const edad = calcularEdad(fechaNacimiento);
+    return edad >= edadMinima;
+  }
+
+function marcarValido(input) {
+  input.classList.remove("is-invalid");
+  input.classList.add("is-valid");
+}
+
+function marcarInvalido(input) {
+  input.classList.remove("is-valid");
+  input.classList.add("is-invalid");
+}
+
+
+function marcarInvalidoConMensaje(input, idError, mensaje) {
+  input.classList.remove("is-valid");
+  input.classList.add("is-invalid");
+  const errorDiv = document.getElementById(idError);
+  if (errorDiv && mensaje) errorDiv.textContent = mensaje;
+}
+
+function marcarValidoConMensaje(input, idError) {
+  input.classList.remove("is-invalid");
+  input.classList.add("is-valid");
+  const errorDiv = document.getElementById(idError);
+  if (errorDiv) errorDiv.textContent = "";
+}
+
+
+
+
 
 
 
