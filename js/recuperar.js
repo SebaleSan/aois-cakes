@@ -1,80 +1,70 @@
 document.addEventListener("DOMContentLoaded", function () {
- 
-  const formRecuperar = document.getElementById("formRecuperar");
+
+  const formRecuperar          = document.getElementById("formRecuperar");
+  const inputCorreo            = document.getElementById("correo");
+  const inputNuevoPassword     = document.getElementById("nuevoPassword");
+  const inputConfirmarPassword = document.getElementById("confirmarPassword");
 
   formRecuperar.addEventListener("submit", function (event) {
-   
     event.preventDefault();
 
-    
-    const correo = document.getElementById("correo").value.trim().toLowerCase();
-    const nuevoPassword = document.getElementById("nuevoPassword").value;
-    const confirmarPassword = document.getElementById("confirmarPassword").value;
+    const correo            = inputCorreo.value.trim().toLowerCase();
+    const nuevoPassword     = inputNuevoPassword.value;
+    const confirmarPassword = inputConfirmarPassword.value;
 
-   
     let formularioValido = true;
 
-    if (!validarCampoTexto(correo)) {
-      marcarInvalido("correo", "errorCorreo", "Debes ingresar el correo registrado.");
+    // Validar correo
+    if (correo === "") {
+      marcarInvalidoConMensaje(inputCorreo, "errorCorreo", "Debes ingresar tu correo.");
       formularioValido = false;
-    } else if (!esCorreoValido(correo)) {
-      marcarInvalido("correo", "errorCorreo", "Ingresa un correo válido.");
+    } else if (!validarCorreo(correo)) {
+      marcarInvalidoConMensaje(inputCorreo, "errorCorreo", "Ingresa un correo válido.");
       formularioValido = false;
     } else {
-      marcarValido("correo", "errorCorreo");
+      marcarValidoConMensaje(inputCorreo, "errorCorreo");
     }
 
-    if (!validarCampoTexto(nuevoPassword)) {
-      marcarInvalido("nuevoPassword", "errorNuevoPassword", "La nueva contraseña es obligatoria.");
+    // Validar nueva contraseña
+    if (nuevoPassword === "") {
+      marcarInvalidoConMensaje(inputNuevoPassword, "errorNuevoPassword", "La nueva contraseña es obligatoria.");
       formularioValido = false;
     } else if (!validarPassword(nuevoPassword)) {
-     
-      marcarInvalido(
-        "nuevoPassword",
+      marcarInvalidoConMensaje(
+        inputNuevoPassword,
         "errorNuevoPassword",
-        "Debe tener 6-18 caracteres, mayúscula, minúscula, número y carácter especial."
+        "Debe tener 6-18 caracteres, una mayúscula, un número y un carácter especial."
       );
       formularioValido = false;
     } else {
-      marcarValido("nuevoPassword", "errorNuevoPassword");
+      marcarValidoConMensaje(inputNuevoPassword, "errorNuevoPassword");
     }
 
- 
-    if (!validarCampoTexto(confirmarPassword)) {
-      marcarInvalido("confirmarPassword", "errorConfirmar", "Debes confirmar la nueva contraseña.");
+    // Validar confirmación
+    if (confirmarPassword === "") {
+      marcarInvalidoConMensaje(inputConfirmarPassword, "errorConfirmar", "Debes confirmar la contraseña.");
       formularioValido = false;
     } else if (nuevoPassword !== confirmarPassword) {
-      marcarInvalido("confirmarPassword", "errorConfirmar", "Las contraseñas no coinciden.");
+      marcarInvalidoConMensaje(inputConfirmarPassword, "errorConfirmar", "Las contraseñas no coinciden.");
       formularioValido = false;
     } else {
-      marcarValido("confirmarPassword", "errorConfirmar");
+      marcarValidoConMensaje(inputConfirmarPassword, "errorConfirmar");
     }
 
-    
-    if (!formularioValido) {
-      return;
-    }
+    if (!formularioValido) return;
 
-    
-    const usuarios = obtenerUsuarios();
-
-   
+    const usuarios      = obtenerUsuarios();
     const indiceUsuario = usuarios.findIndex(u => u.correo === correo);
 
-   
     if (indiceUsuario === -1) {
-      marcarInvalido("correo", "errorCorreo", "No existe un usuario registrado con este correo.");
+      marcarInvalidoConMensaje(inputCorreo, "errorCorreo", "No existe un usuario con este correo.");
       return;
     }
 
-   
     usuarios[indiceUsuario].password = nuevoPassword;
-
     guardarUsuarios(usuarios);
 
     alert("Contraseña actualizada correctamente. Ahora puedes iniciar sesión.");
-
-   
     window.location.href = "login.html";
   });
 });
