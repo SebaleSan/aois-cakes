@@ -1,8 +1,6 @@
 //const para sesion
 
-const KEY_SESION = "sesion_actual"
-
-
+const KEY_SESION = "sesion_actual";
 
 //cracion de usuario admin
 const ADMIN_INICIAL = {
@@ -10,25 +8,21 @@ const ADMIN_INICIAL = {
   usuario: "admin",
   correo: "admin@admin.com",
   password: "Admin_123",
-  rol: "admin"
+  rol: "admin",
 };
-
-
-
-
 
 function inicializarMiniApp() {
   let users = obtenerUsuarios();
 
-  const existeAdmin = users.some(user => user.correo === ADMIN_INICIAL.correo);
+  const existeAdmin = users.some(
+    (user) => user.correo === ADMIN_INICIAL.correo,
+  );
 
   if (!existeAdmin) {
     users.push(ADMIN_INICIAL);
     guardarUsuarios(users);
   }
 }
-
-
 
 //Obtener usuarios desde localStorage
 
@@ -40,10 +34,6 @@ function guardarUsuarios(users) {
   localStorage.setItem("users", JSON.stringify(users));
 }
 
-
-
-
-
 //Guardar sesion actual en session storage
 
 function obtenerSesion() {
@@ -51,13 +41,12 @@ function obtenerSesion() {
 }
 
 function guardarSesion(usuario) {
- 
   const sesion = {
     logueado: true,
     nombre: usuario.nombre,
     usuario: usuario.usuario,
     correo: usuario.correo,
-    rol: usuario.rol
+    rol: usuario.rol,
   };
 
   sessionStorage.setItem(KEY_SESION, JSON.stringify(sesion));
@@ -68,7 +57,6 @@ function cerrarSesion() {
   sessionStorage.removeItem(KEY_SESION);
   window.location.href = "login.html";
 }
-
 
 //
 // Bloqueo de paginas segun rol
@@ -96,9 +84,6 @@ function protegerPagina(rolesPermitidos) {
   // Si pasa las validaciones, devolvemos la sesión para usar sus datos.
   return sesion;
 }
-
-
-
 
 //funcion para manejar menu
 function actualizarMenu() {
@@ -144,10 +129,52 @@ function actualizarMenu() {
   `;
 }
 
+
+//carga de app y comportamiento navbar
 document.addEventListener("DOMContentLoaded", function () {
   inicializarMiniApp();
   actualizarMenu();
+
+   const navbarCollapse = document.getElementById("navbarNav");
+  const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+
+  // Cerrar al hacer click fuera del menú
+  document.addEventListener("click", function (event) {
+    if (
+      !navbarCollapse.contains(event.target) &&
+      !event.target.closest(".navbar-toggler")
+    ) {
+      if (navbarCollapse.classList.contains("show")) {
+        bsCollapse.hide();
+      }
+    }
+  });
+
+  // Cerrar al hacer scroll
+  window.addEventListener("scroll", function () {
+    if (navbarCollapse.classList.contains("show")) {
+      bsCollapse.hide();
+    }
+  });
 });
+
+//COMPORTAMIENTO NAVBAR
+
+const topBar = document.querySelector(".top-bar-content");
+const menuSection = document.querySelector("#menu");
+
+window.addEventListener("scroll", () => {
+  const menuPosition = menuSection.offsetTop;
+
+  const scrollPosition = window.scrollY;
+
+  if (scrollPosition > 200) {
+    topBar.classList.add("scrolled");
+  } else {
+    topBar.classList.remove("scrolled");
+  }
+});
+
 
 // ============================================================
 // FUNCIONES DE VALIDACIÓN (globales, usadas en registro.js)
@@ -169,38 +196,41 @@ function validarCorreo(correo) {
 
 function validarPassword(password) {
   const tieneMayuscula = /[A-Z]/.test(password);
-  const tieneNumero   = /[0-9]/.test(password);
+  const tieneNumero = /[0-9]/.test(password);
   const tieneEspecial = /[^A-Za-z0-9]/.test(password);
-  const largoValido   = password.length >= 6 && password.length <= 18;
+  const largoValido = password.length >= 6 && password.length <= 18;
   return tieneMayuscula && tieneNumero && largoValido && tieneEspecial;
 }
 
 function calcularEdad(fechaNacimiento) {
-  const hoy       = new Date();
+  const hoy = new Date();
   const nacimiento = new Date(fechaNacimiento);
   let edad = hoy.getFullYear() - nacimiento.getFullYear();
   const diferenciaMes = hoy.getMonth() - nacimiento.getMonth();
-  if (diferenciaMes < 0 || (diferenciaMes === 0 && hoy.getDate() < nacimiento.getDate())) {
+  if (
+    diferenciaMes < 0 ||
+    (diferenciaMes === 0 && hoy.getDate() < nacimiento.getDate())
+  ) {
     edad--;
   }
   return edad;
 }
 
 function validarEdadMinima(fechaNacimiento, edadMinima) {
-    if (fechaNacimiento === "") {
-      return false;
-    }
-
-    const fechaIngresada = new Date(fechaNacimiento);
-    const hoy = new Date();
-
-    if (fechaIngresada > hoy) {
-      return false;
-    }
-
-    const edad = calcularEdad(fechaNacimiento);
-    return edad >= edadMinima;
+  if (fechaNacimiento === "") {
+    return false;
   }
+
+  const fechaIngresada = new Date(fechaNacimiento);
+  const hoy = new Date();
+
+  if (fechaIngresada > hoy) {
+    return false;
+  }
+
+  const edad = calcularEdad(fechaNacimiento);
+  return edad >= edadMinima;
+}
 
 function marcarValido(input) {
   input.classList.remove("is-invalid");
@@ -211,7 +241,6 @@ function marcarInvalido(input) {
   input.classList.remove("is-valid");
   input.classList.add("is-invalid");
 }
-
 
 function marcarInvalidoConMensaje(input, idError, mensaje) {
   input.classList.remove("is-valid");
@@ -227,43 +256,28 @@ function marcarValidoConMensaje(input, idError) {
   if (errorDiv) errorDiv.textContent = "";
 }
 
-
-
-
-
-
-
-
 //
 // FUNCIONES CARRO DE COMPRAS
 //
 
-
 // Función para agregar al carrito
-function agregarAlCarro(productoId) {
-  // Obtener la sesión actual
+function agregarAlCarro(producto) {
   const sesion = obtenerSesion();
   if (!sesion || !sesion.logueado) {
     alert("Debes iniciar sesión para agregar productos al carrito.");
     return;
   }
 
-  // Carrito específico por usuario
   const claveCarrito = `carrito_${sesion.usuario}`;
   let carrito = JSON.parse(localStorage.getItem(claveCarrito)) || [];
 
-  // Obtener producto actual desde sessionStorage
-  const productoJSON = sessionStorage.getItem('productoActual');
-  const producto = JSON.parse(productoJSON);
-
-  // Agregar producto al carrito
   carrito.push(producto);
   localStorage.setItem(claveCarrito, JSON.stringify(carrito));
 
-  // Feedback visual en el botón
+  // Feedback visual
   const btn = event.target;
   const textoOriginal = btn.textContent;
-  btn.textContent = '✓ Agregado al Carro';
+  btn.textContent = '✓ Agregado';
   btn.disabled = true;
   btn.classList.add('btn-success');
   btn.classList.remove('btn-primary');
@@ -283,12 +297,10 @@ function verCarritoCliente() {
   return JSON.parse(localStorage.getItem(`carrito_${sesion.usuario}`)) || [];
 }
 
-
-
 function mostrarCarrito() {
   const sesion = obtenerSesion();
   if (!sesion || !sesion.logueado) {
-    document.getElementById("carritoContainer").innerHTML = 
+    document.getElementById("carritoContainer").innerHTML =
       "<p>Debes iniciar sesión para ver tu carrito.</p>";
     return;
   }
@@ -297,7 +309,7 @@ function mostrarCarrito() {
   const carrito = JSON.parse(localStorage.getItem(claveCarrito)) || [];
 
   if (carrito.length === 0) {
-    document.getElementById("carritoContainer").innerHTML = 
+    document.getElementById("carritoContainer").innerHTML =
       "<p>Tu carrito está vacío.</p>";
     return;
   }
@@ -352,11 +364,7 @@ function finalizarCompra() {
   mostrarCarrito();
 }
 
-
-
-
 document.addEventListener("DOMContentLoaded", mostrarCarrito);
-
 
 
 
