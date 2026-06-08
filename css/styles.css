@@ -39,6 +39,10 @@ body {
   line-height: 1.6;
   padding-top: 70px;
   overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
 }
 
 main {
@@ -46,6 +50,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 60px;
+    flex: 1;
 }
 
 section {
