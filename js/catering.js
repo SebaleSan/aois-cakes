@@ -66,7 +66,7 @@ function renderizarProductos() {
 
     col.querySelector(".agregar-btn").addEventListener("click", (e) => {
       e.stopPropagation();
-      agregarAlCarro(producto); // objeto completo, no producto.id
+      agregarAlCarro(producto);
     });
 
     container.appendChild(col);

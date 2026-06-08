@@ -52,7 +52,7 @@ function cargarDetalleProducto() {
     </div>
   `;
 
-  // Evento con el objeto completo, no el ID
+ 
   document.getElementById('btnAgregar').addEventListener('click', () => {
     agregarAlCarro(producto);
   });

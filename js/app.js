@@ -129,7 +129,6 @@ function actualizarMenu() {
   `;
 }
 
-
 //carga de app y comportamiento navbar
 document.addEventListener("DOMContentLoaded", function () {
   inicializarMiniApp();
@@ -138,7 +137,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // Cerrar navbar al hacer click fuera
   const navbarCollapse = document.getElementById("navbarNav");
   if (navbarCollapse) {
-    const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+    const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+      toggle: false,
+    });
 
     document.addEventListener("click", function (event) {
       if (
@@ -158,6 +159,33 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Animación de entrada
+  const elementosAnimables = document.querySelectorAll(
+    "header, section, .card, .catalog, footer",
+  );
+
+  elementosAnimables.forEach((el, index) => {
+    el.classList.add("animar");
+    el.style.animationDelay = `${index * 0.15}s`;
+  });
+
+  // Animación al hacer scroll
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animar");
+          observer.unobserve(entry.target); // solo anima una vez
+        }
+      });
+    },
+    { threshold: 0.1 },
+  );
+
+  document
+    .querySelectorAll("header, section, .card, .catalog, footer")
+    .forEach((el) => observer.observe(el));
+
   // Comportamiento scroll navbar
   const topBar = document.querySelector(".top-bar-content");
   if (topBar) {
@@ -171,9 +199,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-
 // ============================================================
-// FUNCIONES DE VALIDACIÓN (globales, usadas en registro.js)
+// FUNCIONES DE VALIDACIÓN
 // ============================================================
 
 function validarCampoTexto(input) {
@@ -256,7 +283,6 @@ function marcarValidoConMensaje(input, idError) {
 // FUNCIONES CARRO DE COMPRAS
 //
 
-// Función para agregar al carrito
 function agregarAlCarro(producto) {
   const sesion = obtenerSesion();
   if (!sesion || !sesion.logueado) {
@@ -273,16 +299,16 @@ function agregarAlCarro(producto) {
   // Feedback visual
   const btn = event.target;
   const textoOriginal = btn.textContent;
-  btn.textContent = '✓ Agregado';
+  btn.textContent = "✓ Agregado";
   btn.disabled = true;
-  btn.classList.add('btn-success');
-  btn.classList.remove('btn-primary');
+  btn.classList.add("btn-success");
+  btn.classList.remove("btn-primary");
 
   setTimeout(() => {
     btn.textContent = textoOriginal;
     btn.disabled = false;
-    btn.classList.remove('btn-success');
-    btn.classList.add('btn-primary');
+    btn.classList.remove("btn-success");
+    btn.classList.add("btn-primary");
   }, 2000);
 }
 
@@ -361,7 +387,3 @@ function finalizarCompra() {
 }
 
 document.addEventListener("DOMContentLoaded", mostrarCarrito);
-
-
-
-
