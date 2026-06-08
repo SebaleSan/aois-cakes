@@ -1,4 +1,3 @@
-// Array de productos de galletas
 const productos = [
   {
     id: 1,
@@ -35,59 +34,46 @@ const productos = [
   }
 ];
 
-// Función para renderizar los productos en el DOM
 function renderizarProductos() {
-  const container = document.getElementById('products-container');
-  container.innerHTML = ''; // Limpiar contenedor
+  const container = document.getElementById("products-container");
+  container.innerHTML = "";
 
-  productos.forEach(producto => {
-    const col = document.createElement('div');
-    col.className = 'col-12 col-sm-6 col-md-6 col-lg-4';
-    
-    const card = document.createElement('div');
-    card.className = 'card h-100 shadow-sm cursor-pointer producto-card';
-    card.style.cursor = 'pointer';
-    card.dataset.productId = producto.id;
-    
-    card.innerHTML = `
-    <div class="card">
-      <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}" style="height: 200px; object-fit: cover;">
-      <span class="badge bg-primary position-absolute top-0 start-0 m-2">Disponible express</span>
-      <div class="card-body d-flex flex-column">
-        <h5 class="card-title">${producto.nombre}</h5>
-        <p class="card-text text-truncate">${producto.descripcion}</p>
-        <p class="text-muted small mb-2">${producto.cantidad}</p>
-        <p class="fs-5 fw-bold text-primary mt-auto">$${producto.precio.toLocaleString('es-CL')}</p>
-        <p class="badge bg-success mb-2">${producto.descuento}</p>
-        <button class="btn btn-primary w-100 mt-2" onclick="agregarAlCarro(${producto.id});">Agregar al carro</button>
+  productos.forEach((producto) => {
+    const col = document.createElement("div");
+    col.className = "col-12 col-sm-6 col-lg-4";
+
+    col.innerHTML = `
+      <div class="card h-100 shadow-sm" style="cursor: pointer;" data-id="${producto.id}">
+        <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}"
+             style="height: 200px; object-fit: cover;">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">${producto.nombre}</h5>
+          <p class="card-text small text-muted">${producto.descripcion}</p>
+          <p class="small mb-1">Para <strong>${producto.personas}</strong> personas</p>
+          <p class="fs-5 fw-bold mt-auto mb-2">$${producto.precio.toLocaleString("es-CL")}</p>
+          <p class="badge bg-success mb-2">${producto.descuento}</p>
+          <button class="btn btn-primary w-100 agregar-btn">Agregar al carro</button>
+        </div>
       </div>
-    </div>
     `;
-    
-    // Agregar event listener para mostrar detalles
-    card.addEventListener('click', () => {
-      mostrarDetalleProducto(producto);
+    col.querySelector(".card").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("agregar-btn")) {
+        mostrarDetalleProducto(producto);
+      }
     });
-    
-    col.appendChild(card);
+
+    col.querySelector(".agregar-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      agregarAlCarro(producto); // objeto completo, no producto.id
+    });
+
     container.appendChild(col);
   });
 }
 
-// Función para mostrar detalles del producto
 function mostrarDetalleProducto(producto) {
-  // Guardar el producto en sessionStorage
-  sessionStorage.setItem('productoActual', JSON.stringify(producto));
-  
-  // Navegar a la página de detalles
-  window.location.href = 'detalle-producto.html';
+  sessionStorage.setItem("productoActual", JSON.stringify(producto));
+  window.location.href = "detalle-producto.html";
 }
 
-// Función para agregar un nuevo producto (puedes llamarla desde la consola o desde otra parte)
-function agregarProducto(nuevoProducto) {
-  productos.push(nuevoProducto);
-  renderizarProductos();
-}
-
-// Renderizar productos al cargar la página
-document.addEventListener('DOMContentLoaded', renderizarProductos);
+document.addEventListener("DOMContentLoaded", renderizarProductos);
